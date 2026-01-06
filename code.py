@@ -4,6 +4,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from tkinter import messagebox
 import os
+import sys
 def resource_path(relative_path):
     """ Obtiene la ruta absoluta para recursos, compatible con PyInstaller """
     try:
