@@ -24,8 +24,7 @@ jobs:
 
     - name: Generar EXE con PyInstaller
       run: |
-        # Cambia "tu_codigo.py" por el nombre real de tu archivo
-        pyinstaller --noconfirm --onefile --windowed --icon="icono.ico" --add-data "icono.ico;." --collect-all tkinterdnd2 --collect-all customtkinter "tu_codigo.py"
+        pyinstaller --noconfirm --onefile --windowed --icon="icono.ico" --add-data "icono.ico;." --collect-all tkinterdnd2 --collect-all customtkinter "code.py"
 
     - name: Guardar el archivo generado
       uses: actions/upload-artifact@v4
