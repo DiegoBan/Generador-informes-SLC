@@ -3,3 +3,6 @@
 .venv
 venv/
 env/
+dist/
+build/
+code.spec

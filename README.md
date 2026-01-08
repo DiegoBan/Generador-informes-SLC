@@ -33,3 +33,27 @@ Las librerías a utilizar y que son necesarias tener instaladas en el sistema so
 ```
 pip install customtkinter reportlab Pillow tkinterdnd2
 ```
+
+## Creación ejecutables
+
+# Windows
+
+Para crear el ejecutable de windows (exe) se utiliza la librería pyinstaller (este proceso debe realizarse en un computador Windows).
+```
+pip install pyinstaller
+```
+Una vez se tiene la librería y el código en la misma carpeta, en una consola se ejecuta:
+```
+pyinstaller --noconfirm --onefile --windowed --icon="icono.ico" --add-data "icono.ico;." --collect-all tkinterdnd2 --collect-all customtkinter “code.py"
+```
+
+# MacOS
+
+Para crear el ejecutable de MacOS (app) se utiliza la librería pyinstaller (este proceso debe realizarse en un computador MacOS).
+```
+pip3 install pyinstaller
+```
+Una vez se tiene la librería y el código en la misma carpeta, en una consola se ejecuta:
+```
+pyinstaller --noconsole --windowed --icon=icono.icns --add-data "icono.ico:." --collect-all tkinterdnd2 --collect-all customtkinter code.py
+```
