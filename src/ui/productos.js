@@ -9,12 +9,20 @@ export function iniciarProductos() {
     lista.splice(i, 1);
     pintar();
   };
+  const grupoFecha = (texto, obj) => el('span', { className: 'grupo' }, texto, fecha(obj));
   const pintar = () => $('productos').replaceChildren(...lista.map((p, i) =>
     el('div', { className: 'producto' },
-      el('div', {}, entrada(p, 'nombre', 'Nombre del Producto', 'ancho'), entrada(p, 'sku', 'SKU', 'sku')),
-      el('div', {}, entrada(p, 'lote', 'Lote', 'lote'), entrada(p, 'cant', 'Cant.', 'anio'),
-        'Elab:', fecha(p.elab), 'Venc:', fecha(p.venc)),
+      el('div', {}, entrada(p, 'nombre', 'Nombre del Producto', 'ancho')),
+      el('div', { className: 'trio' },
+        entrada(p, 'sku', 'SKU'), entrada(p, 'lote', 'Lote'), entrada(p, 'cant', 'Cant.')),
+      el('div', { className: 'fechas' }, grupoFecha('Elab:', p.elab), grupoFecha('Venc:', p.venc)),
       el('button', { textContent: 'X', className: 'rojo', onclick: () => quitar(i) }))));
-  $('agregarProducto').onclick = () => { lista.push(nuevoProducto()); pintar(); };
-  $('agregarProducto').onclick();
+  const agregar = (datos) => { lista.push({ ...nuevoProducto(), ...datos }); pintar(); };
+
+  $('agregarProducto').onclick = () => agregar();
+  $('repetirProducto').onclick = () => {
+    const { nombre, sku } = lista.at(-1);
+    agregar({ nombre, sku });
+  };
+  agregar();
 }

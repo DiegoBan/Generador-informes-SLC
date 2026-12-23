@@ -4,7 +4,9 @@
 <title>Generador - Recepción/Despacho</title>
 <link rel="icon" href="/icono.ico"></head>
 <body>
-<nav><img src="/icono.ico" alt=""><strong>Informes SLC</strong></nav>
+<nav><img src="/icono.ico" alt=""><strong>Informes SLC</strong>
+  <span class="autor">Hecho por: <b>Diego Banda</b></span>
+  <a class="github" href="https://github.com/diegoban" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <header>
   <h1>Registro de Movimiento</h1>
   <p>Completa los datos, suma tus fotos y descarga el informe en PDF.</p>
@@ -26,7 +28,10 @@
   <section>
     <h2>Detalle de Productos</h2>
     <div id="productos"></div>
-    <button id="agregarProducto" class="suave">+ Agregar Producto</button>
+    <div class="acciones">
+      <button id="agregarProducto" class="suave">+ Agregar Producto</button>
+      <button id="repetirProducto" class="suave">⧉ Agregar mismo producto</button>
+    </div>
   </section>
   <section>
     <h2>Observaciones</h2>
@@ -34,7 +39,8 @@
   </section>
   <section>
     <h2>Fotos</h2>
-    <div id="zona"><p>Arrastra las fotos a la ventana o haz clic aquí</p><span id="sinFotos">Sin imágenes cargadas</span><div id="miniaturas"></div></div>
+    <div id="zona"><p>Arrastra las fotos a la ventana o haz clic aquí</p><span id="sinFotos">Sin imágenes cargadas</span></div>
+    <div id="miniaturas"></div>
     <input id="archivos" type="file" accept=".png,.jpg,.jpeg" multiple hidden>
   </section>
   <button id="generar">Generar PDF Final</button>

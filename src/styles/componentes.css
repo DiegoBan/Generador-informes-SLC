@@ -6,7 +6,7 @@ button, #dialogoAbrir { font: inherit; font-weight: 600; border: 0; border-radiu
 button:hover { filter: brightness(1.08); }
 button:disabled { opacity: .6; cursor: wait; }
 #tipo { display: inline-flex; gap: 4px; padding: 5px; border-radius: 99px; background: #fff3; }
-#tipo button { background: transparent; border-radius: 99px; padding: 8px 24px; }
+#tipo button { background: transparent; border-radius: 99px; padding: 14px clamp(22px, 7vw, 56px); font-size: clamp(18px, 3vw, 22px); }
 #tipo .activo { background: #fff; color: var(--azul); }
 .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
 .fila { display: grid; gap: 4px; align-content: start; }
@@ -26,11 +26,19 @@ button:disabled { opacity: .6; cursor: wait; }
 .fecha { display: inline-flex; gap: 4px; }
 .corto { width: 52px; text-align: center; }
 .anio { width: 74px; text-align: center; }
-.sku, .lote { width: 120px; }
+.producto > .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trio input { width: 100%; }
+.producto > .fechas { gap: 24px; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.autor { margin-left: auto; font-size: 14px; }
+.autor b { background: linear-gradient(120deg, var(--azul), var(--turquesa)); background-clip: text; color: transparent; }
+.github { padding: 6px 14px; border-radius: 99px; background: var(--texto); color: #fff; font-size: 14px; text-decoration: none; }
 #zona { border: 2px dashed var(--azul); border-radius: 14px; background: #f5f3ff; padding: 20px; text-align: center; cursor: pointer; }
-#miniaturas { display: flex; overflow-x: auto; }
-figure { margin: 6px; font-size: 11px; }
-figure img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; display: block; }
+#miniaturas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+figure { position: relative; margin: 0; font-size: 11px; text-align: center; cursor: grab; touch-action: none; user-select: none; }
+figure.moviendo { opacity: .5; cursor: grabbing; }
+.borrar { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: #dc2626; font-size: 12px; }
+figure img { width: 88px; height: 88px; object-fit: cover; border-radius: 10px; display: block; }
 #generar { padding: 16px; font-size: 18px; background: linear-gradient(120deg, var(--azul), var(--turquesa)); }
 dialog { width: min(440px, 92vw); border: 0; border-radius: 20px; padding: 28px; text-align: center; color: var(--texto); box-shadow: 0 20px 60px #0004; border-top: 8px solid var(--tono); }
 dialog[open] { animation: entrar .25s ease-out; }
