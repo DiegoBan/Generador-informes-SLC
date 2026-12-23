@@ -1,34 +1,46 @@
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generador - Recepción/Despacho</title></head>
+<title>Generador - Recepción/Despacho</title>
+<link rel="icon" href="/icono.ico"></head>
 <body>
+<nav><img src="/icono.ico" alt=""><strong>Informes SLC</strong></nav>
 <header>
   <h1>Registro de Movimiento</h1>
+  <p>Completa los datos, suma tus fotos y descarga el informe en PDF.</p>
   <div id="tipo"><button class="activo">Recepción</button><button>Despacho</button></div>
 </header>
 <main>
-  <div class="fila"><span>Empresa:</span><div class="grupo"><input id="empresa" placeholder="Veterquimica">
-    <label class="check"><input id="habilitacion" type="checkbox">Habilitación</label></div></div>
-  <div class="fila"><span>Fecha:</span><div class="grupo" id="fecha">
-    <label class="check"><input id="hoy" type="checkbox" checked>Usar fecha de hoy</label></div></div>
-  <div id="campos"></div>
-  <div id="personalizados"></div>
-  <button id="agregarCampo" class="verde">+ Agregar Campo Personalizado</button>
-  <hr>
-  <h2 class="azul">Detalle de Productos</h2>
-  <div id="productos"></div>
-  <button id="agregarProducto" class="centro">+ Agregar Producto</button>
-  <hr>
-  <h2>Observaciones</h2>
-  <textarea id="observaciones" rows="5"></textarea>
-</main>
-<footer>
-  <div id="zona"><p>Arrastra las fotos a la ventana</p><span id="sinFotos">Sin imágenes cargadas</span><div id="miniaturas"></div></div>
-  <input id="archivos" type="file" accept=".png,.jpg,.jpeg" multiple hidden>
+  <section>
+    <h2>Datos generales</h2>
+    <div class="rejilla">
+      <label class="fila"><span>Empresa:</span><input id="empresa" placeholder="Veterquimica"></label>
+      <div class="fila"><span>Fecha:</span><div class="grupo" id="fecha">
+        <label class="check"><input id="hoy" type="checkbox" checked>Usar fecha de hoy</label></div></div>
+    </div>
+    <label class="check"><input id="habilitacion" type="checkbox">Habilitación</label>
+    <div id="campos" class="rejilla"></div>
+    <div id="personalizados"></div>
+    <button id="agregarCampo" class="suave">+ Agregar Campo Personalizado</button>
+  </section>
+  <section>
+    <h2>Detalle de Productos</h2>
+    <div id="productos"></div>
+    <button id="agregarProducto" class="suave">+ Agregar Producto</button>
+  </section>
+  <section>
+    <h2>Observaciones</h2>
+    <textarea id="observaciones" rows="5"></textarea>
+  </section>
+  <section>
+    <h2>Fotos</h2>
+    <div id="zona"><p>Arrastra las fotos a la ventana o haz clic aquí</p><span id="sinFotos">Sin imágenes cargadas</span><div id="miniaturas"></div></div>
+    <input id="archivos" type="file" accept=".png,.jpg,.jpeg" multiple hidden>
+  </section>
   <button id="generar">Generar PDF Final</button>
-</footer>
-<dialog id="dialogo"><h2 id="dialogoTitulo"></h2><p id="dialogoTexto"></p><form method="dialog"><button>Aceptar</button></form></dialog>
+</main>
+<dialog id="dialogo"><div id="dialogoIcono"></div><h2 id="dialogoTitulo"></h2><p id="dialogoTexto"></p>
+  <form method="dialog"><a id="dialogoAbrir" target="_blank">Abrir PDF</a><button>Aceptar</button></form></dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
