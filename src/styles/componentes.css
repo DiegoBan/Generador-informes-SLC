@@ -1,0 +1,38 @@
+input, textarea { font: inherit; background: #343638; color: inherit; border: 2px solid #565b5e; border-radius: 6px; padding: 5px 8px; min-width: 0; }
+input:disabled { background: #2b2b2b; opacity: .6; }
+textarea { width: 100%; }
+button { font: inherit; background: #1f6aa5; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+#tipo { display: inline-flex; gap: 2px; background: #4a4a4a; padding: 3px; border-radius: 8px; }
+#tipo button:not(.activo) { background: transparent; }
+.fila { display: grid; grid-template-columns: 150px 1fr 40px; align-items: center; margin: 4px 0; }
+.grupo { grid-column: 2 / 4; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#empresa { flex: 1; }
+.check { display: flex; align-items: center; gap: 6px; }
+.check input { width: 22px; height: 22px; }
+.verde { background: #28a745; margin: 8px 0 0 120px; }
+.rojo { background: #a94442; }
+.gris { background: #444; padding: 0 6px; }
+.azul { color: #1f6aa5; text-align: center; }
+.centro { display: block; margin: 8px auto; }
+.personalizado, .producto > div { display: flex; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
+.personalizado > input:nth-of-type(2), .ancho { flex: 1; }
+.orden { display: grid; gap: 2px; }
+.producto { border: 1px solid #444; border-radius: 8px; padding: 6px; margin: 6px 0; display: flow-root; }
+.producto > button { float: right; }
+.fecha { display: inline-flex; gap: 3px; }
+.corto { width: 42px; text-align: center; }
+.anio { width: 60px; text-align: center; }
+.sku, .lote { width: 100px; }
+#zona { border: 2px solid #1f6aa5; border-radius: 8px; background: #2b2b2b; padding: 6px; min-height: 100px; cursor: pointer; }
+#zona p { margin: 0 0 6px; text-align: center; background: #3a3a3a; border-radius: 6px; padding: 4px; }
+#miniaturas { display: flex; overflow-x: auto; }
+figure { margin: 0 6px; font-size: 10px; text-align: center; }
+figure img { width: 60px; height: 60px; display: block; }
+#generar { width: 100%; margin-top: 10px; padding: 12px; font-weight: bold; }
+dialog { background: #2b2b2b; color: inherit; border: 1px solid #1f6aa5; border-radius: 8px; white-space: pre-line; }
+@media (max-width: 600px) {
+  body { height: auto; }
+  .fila { grid-template-columns: 1fr; }
+  .grupo { grid-column: 1; }
+  .verde { margin-left: 0; }
+}

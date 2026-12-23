@@ -1,8 +1,6 @@
 .DS_Store
 .vscode/
-.venv
-venv/
-env/
 dist/
 build/
-code.spec
+src/wasm/
+node_modules/
