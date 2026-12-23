@@ -1,0 +1,9 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #242424; color: #dce4ee; max-width: 800px;
+  height: 100dvh; margin: auto; padding: 10px 20px; display: flex; flex-direction: column; gap: 10px; }
+header { text-align: center; }
+h1 { font-size: 22px; }
+h2 { font-size: 16px; }
+main { flex: 1; min-height: 120px; overflow: auto; background: #2b2b2b; border-radius: 8px; padding: 12px; }
+hr { border: 1px solid #444; margin: 16px 0; }

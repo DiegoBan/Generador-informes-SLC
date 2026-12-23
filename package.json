@@ -1,0 +1,13 @@
+{
+  "name": "generador-informes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "emcmake cmake -S core -B build/wasm && cmake --build build/wasm",
+    "test": "cmake -S core -B build/native && cmake --build build/native && ctest --test-dir build/native",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": { "pdfmake": "^0.3.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}

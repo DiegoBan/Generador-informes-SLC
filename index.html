@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador - Recepción/Despacho</title></head>
+<body>
+<header>
+  <h1>Registro de Movimiento</h1>
+  <div id="tipo"><button class="activo">Recepción</button><button>Despacho</button></div>
+</header>
+<main>
+  <div class="fila"><span>Empresa:</span><div class="grupo"><input id="empresa" placeholder="Veterquimica">
+    <label class="check"><input id="habilitacion" type="checkbox">Habilitación</label></div></div>
+  <div class="fila"><span>Fecha:</span><div class="grupo" id="fecha">
+    <label class="check"><input id="hoy" type="checkbox" checked>Usar fecha de hoy</label></div></div>
+  <div id="campos"></div>
+  <div id="personalizados"></div>
+  <button id="agregarCampo" class="verde">+ Agregar Campo Personalizado</button>
+  <hr>
+  <h2 class="azul">Detalle de Productos</h2>
+  <div id="productos"></div>
+  <button id="agregarProducto" class="centro">+ Agregar Producto</button>
+  <hr>
+  <h2>Observaciones</h2>
+  <textarea id="observaciones" rows="5"></textarea>
+</main>
+<footer>
+  <div id="zona"><p>Arrastra las fotos a la ventana</p><span id="sinFotos">Sin imágenes cargadas</span><div id="miniaturas"></div></div>
+  <input id="archivos" type="file" accept=".png,.jpg,.jpeg" multiple hidden>
+  <button id="generar">Generar PDF Final</button>
+</footer>
+<dialog id="dialogo"><h2 id="dialogoTitulo"></h2><p id="dialogoTexto"></p><form method="dialog"><button>Aceptar</button></form></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
